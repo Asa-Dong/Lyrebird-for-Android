@@ -4,6 +4,12 @@
 
 A real-time physical-modeling songbird synthesizer for Android, ported from [sha5b/M5Stack-Lyrebird](https://github.com/sha5b/M5Stack-Lyrebird) and [sha5b/Lyrebird](https://github.com/sha5b/Lyrebird). Every birdsong across **2,423 songbird species** is synthesized live on-device via C++ NDK and AAudio — no prerecorded audio samples are bundled.
 
+## Screenshots
+
+| Home | Chorus · Galaxy | Chorus · Spectrogram | Solo · Wiki |
+| :---: | :---: | :---: | :---: |
+| ![Home](./docs/screenshots/home.jpg) | ![Chorus Galaxy](./docs/screenshots/chorus_galaxy.jpg) | ![Chorus Spectrogram](./docs/screenshots/chorus_spectrogram.jpg) | ![Solo Wiki](./docs/screenshots/solo_wiki.jpg) |
+
 ## Features
 
 - **Real-Time Physical Syrinx Synthesis (Zero Audio Samples)**
@@ -83,3 +89,4 @@ adb install -r --user 0 build/app/outputs/flutter-apk/app-debug.apk
 
 - Physical syrinx model, songbird acoustic corpus, calibration tables, and galaxy layout are derived from [sha5b/Lyrebird](https://github.com/sha5b/Lyrebird) and [sha5b/M5Stack-Lyrebird](https://github.com/sha5b/M5Stack-Lyrebird). Corpus & calibration data are licensed under **CC BY-NC-SA 4.0**.
 - Species illustrations and field-guide references link to [Bird Album](https://birdalbum.com/) and Wikipedia.
+

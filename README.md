@@ -4,6 +4,12 @@
 
 基于物理鸣管建模的 Android 实时鸟鸣合成器，源自开源项目 [sha5b/M5Stack-Lyrebird](https://github.com/sha5b/M5Stack-Lyrebird) 与 [sha5b/Lyrebird](https://github.com/sha5b/Lyrebird)。应用内置 **2,423 种雀形目鸣禽** 的声学参数，不依赖任何预录音频文件，所有鸟鸣均在手机端通过 C++ NDK + AAudio 实时物理合成。
 
+## 应用预览
+
+| 首页待机 | 合唱 · 星系 | 合唱 · 频谱 | 独奏 · 百科 |
+| :---: | :---: | :---: | :---: |
+| ![首页待机](./docs/screenshots/home.jpg) | ![合唱星系](./docs/screenshots/chorus_galaxy.jpg) | ![合唱频谱](./docs/screenshots/chorus_spectrogram.jpg) | ![独奏百科](./docs/screenshots/solo_wiki.jpg) |
+
 ## 功能特性
 
 - **实时物理鸣管合成（无采样音频）**
