@@ -44,6 +44,14 @@ class MainActivity : FlutterActivity() {
             }
     }
 
+    override fun onDestroy() {
+        if (isFinishing) {
+            LyrebirdPlaybackService.stopAudioSafely()
+            stopService(Intent(this, LyrebirdPlaybackService::class.java))
+        }
+        super.onDestroy()
+    }
+
     private fun requestNotificationPermissionIfNeeded() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=

@@ -2,6 +2,7 @@
 #include "lyrebird_core.h"
 
 #include <atomic>
+#include <jni.h>
 
 namespace {
 std::atomic<bool> s_initialized{false};
@@ -27,6 +28,15 @@ LB_EXPORT void lb_stop(void) {
 }
 
 LB_EXPORT void lb_destroy(void) {
+    lyrebird::coreSetEnabled(false);
+    lyrebird::audioStop();
+    lyrebird::corePanic();
+}
+
+JNIEXPORT void JNICALL
+Java_gallery_variable_lyrebird_lyrebird_1android_LyrebirdPlaybackService_nativeStopAudio(
+    JNIEnv*, jclass) {
+    lyrebird::coreSetEnabled(false);
     lyrebird::audioStop();
     lyrebird::corePanic();
 }

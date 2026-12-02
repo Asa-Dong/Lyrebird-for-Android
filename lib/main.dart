@@ -191,6 +191,10 @@ class _LyrebirdHomePageState extends State<LyrebirdHomePage>
     if (state == AppLifecycleState.resumed && _isEnabled) {
       eng.setEnabled(true);
       eng.start();
+    } else if (state == AppLifecycleState.detached) {
+      eng.setEnabled(false);
+      eng.stop();
+      _playbackChannel.invokeMethod('stop').catchError((_) {});
     }
   }
 

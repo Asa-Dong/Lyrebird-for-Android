@@ -19,18 +19,37 @@ class LyrebirdPlaybackService : Service() {
         const val ACTION_STOP = "ACTION_STOP"
         const val EXTRA_TITLE = "title"
         const val EXTRA_SUBTITLE = "subtitle"
+
+        init {
+            try {
+                System.loadLibrary("lyrebird_engine")
+            } catch (_: UnsatisfiedLinkError) {}
+        }
+
+        @JvmStatic
+        external fun nativeStopAudio()
+
+        fun stopAudioSafely() {
+            try {
+                nativeStopAudio()
+            } catch (_: UnsatisfiedLinkError) {}
+        }
     }
+
+    private var stoppedByUser = false
 
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_STOP -> {
+                stoppedByUser = true
                 stopForeground(STOP_FOREGROUND_REMOVE)
                 stopSelf()
                 return START_NOT_STICKY
             }
             else -> {
+                stoppedByUser = false
                 val title = intent?.getStringExtra(EXTRA_TITLE) ?: getString(R.string.app_name)
                 val subtitle = intent?.getStringExtra(EXTRA_SUBTITLE) ?: ""
                 ensureChannel()
@@ -44,9 +63,23 @@ class LyrebirdPlaybackService : Service() {
                 } else {
                     startForeground(NOTIF_ID, notif)
                 }
-                return START_STICKY
+                return START_NOT_STICKY
             }
         }
+    }
+
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        stopAudioSafely()
+        stopForeground(STOP_FOREGROUND_REMOVE)
+        stopSelf()
+        super.onTaskRemoved(rootIntent)
+    }
+
+    override fun onDestroy() {
+        if (!stoppedByUser) {
+            stopAudioSafely()
+        }
+        super.onDestroy()
     }
 
     private fun ensureChannel() {
